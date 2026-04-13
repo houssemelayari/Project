@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Sécurité & Santé au Travail</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --gold-dark: #A07D2E;
+            --navy: #0A1628;
+            --navy-light: #132240;
+            --navy-mid: #1B3055;
+            --sapphire: #1E5FA8;
+            --sapphire-light: #2D7DD2;
+            --emerald: #1A8C6B;
+            --emerald-light: #22B88E;
+            --coral: #E85D5D;
+            --cream: #FFF9EE;
+            --white: #FFFFFF;
+            --gray-100: #F7F8FA;
+            --gray-200: #E8ECF1;
+            --gray-300: #C8CFD9;
+            --gray-500: #6B7B94;
+            --gray-700: #2D3748;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+            --shadow-lg: 0 16px 64px rgba(0,0,0,0.16);
+            --shadow-gold: 0 8px 32px rgba(201, 168, 76, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--cream);
+            color: var(--gray-700);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--navy);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo-text span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy) !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease !important;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.5);
+            color: var(--navy) !important;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--navy);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(30, 95, 168, 0.15) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 80% 30%, rgba(201, 168, 76, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 80%, rgba(26, 140, 107, 0.08) 0%, transparent 60%);
+        }
+
+        .hero-grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-floating-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+            animation: floatShape 20s infinite ease-in-out;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--gold);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: var(--sapphire-light);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -7s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: var(--emerald-light);
+            top: 40%;
+            right: 20%;
+            animation-delay: -14s;
+        }
+
+        .floating-shape:nth-child(4) {
+            width: 150px;
+            height: 150px;
+            background: var(--gold-light);
+            top: 20%;
+            left: 15%;
+            animation-delay: -3s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(40px, 30px) scale(1.02); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 50px;
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease 0.2s both;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255,255,255,0.6);
+            max-width: 650px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(201, 168, 76, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            animation: fadeInUp 1s ease 1s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 0.5rem;
+            font-weight: 400;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 8rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-tag::before,
+        .section-tag::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            background: var(--gray-100);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--gray-200);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--sapphire-light));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .feature-icon.gold {
+            background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+            color: var(--gold-dark);
+        }
+
+        .feature-icon.blue {
+            background: linear-gradient(135deg, rgba(30,95,168,0.1), rgba(30,95,168,0.05));
+            color: var(--sapphire);
+        }
+
+        .feature-icon.green {
+            background: linear-gradient(135deg, rgba(26,140,107,0.1), rgba(26,140,107,0.05));
+            color: var(--emerald);
+        }
+
+        .feature-icon.red {
+            background: linear-gradient(135deg, rgba(232,93,93,0.1), rgba(232,93,93,0.05));
+            color: var(--coral);
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        /* ===== CATEGORIES SECTION ===== */
+        .categories {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .categories .section-tag {
+            color: var(--gold-light);
+        }
+
+        .categories .section-title {
+            color: var(--white);
+        }
+
+        .categories .section-desc {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .category-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201,168,76,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .category-card:hover::after {
+            opacity: 1;
+        }
+
+        .category-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .category-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-count {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-arrow {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .category-card:hover .category-arrow {
+            opacity: 1;
+            right: 1.2rem;
+        }
+
+        /* ===== QUIZ SECTION ===== */
+        .quiz-section {
+            background: var(--cream);
+            position: relative;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* CSS-Only Quiz using Radio Buttons */
+        .quiz-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .quiz-question {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            border: 1px solid var(--gray-200);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-question:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            color: var(--gold);
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .question-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        /* Hide radio inputs */
+        .quiz-form input[type="radio"] {
+            display: none;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--gray-100);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .option-label:hover {
+            background: rgba(201,168,76,0.05);
+            border-color: rgba(201,168,76,0.2);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gray-500);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Selected state for all options */
+        .q1-opt1:checked ~ .options-wrapper .opt-1,
+        .q1-opt2:checked ~ .options-wrapper .opt-2,
+        .q1-opt3:checked ~ .options-wrapper .opt-3,
+        .q1-opt4:checked ~ .options-wrapper .opt-4,
+        .q2-opt1:checked ~ .options-wrapper .opt-1,
+        .q2-opt2:checked ~ .options-wrapper .opt-2,
+        .q2-opt3:checked ~ .options-wrapper .opt-3,
+        .q2-opt4:checked ~ .options-wrapper .opt-4,
+        .q3-opt1:checked ~ .options-wrapper .opt-1,
+        .q3-opt2:checked ~ .options-wrapper .opt-2,
+        .q3-opt3:checked ~ .options-wrapper .opt-3,
+        .q3-opt4:checked ~ .options-wrapper .opt-4,
+        .q4-opt1:checked ~ .options-wrapper .opt-1,
+        .q4-opt2:checked ~ .options-wrapper .opt-2,
+        .q4-opt3:checked ~ .options-wrapper .opt-3,
+        .q4-opt4:checked ~ .options-wrapper .opt-4,
+        .q5-opt1:checked ~ .options-wrapper .opt-1,
+        .q5-opt2:checked ~ .options-wrapper .opt-2,
+        .q5-opt3:checked ~ .options-wrapper .opt-3,
+        .q5-opt4:checked ~ .options-wrapper .opt-4,
+        .q6-opt1:checked ~ .options-wrapper .opt-1,
+        .q6-opt2:checked ~ .options-wrapper .opt-2,
+        .q6-opt3:checked ~ .options-wrapper .opt-3,
+        .q6-opt4:checked ~ .options-wrapper .opt-4,
+        .q7-opt1:checked ~ .options-wrapper .opt-1,
+        .q7-opt2:checked ~ .options-wrapper .opt-2,
+        .q7-opt3:checked ~ .options-wrapper .opt-3,
+        .q7-opt4:checked ~ .options-wrapper .opt-4,
+        .q8-opt1:checked ~ .options-wrapper .opt-1,
+        .q8-opt2:checked ~ .options-wrapper .opt-2,
+        .q8-opt3:checked ~ .options-wrapper .opt-3,
+        .q8-opt4:checked ~ .options-wrapper .opt-4,
+        .q9-opt1:checked ~ .options-wrapper .opt-1,
+        .q9-opt2:checked ~ .options-wrapper .opt-2,
+        .q9-opt3:checked ~ .options-wrapper .opt-3,
+        .q9-opt4:checked ~ .options-wrapper .opt-4,
+        .q10-opt1:checked ~ .options-wrapper .opt-1,
+        .q10-opt2:checked ~ .options-wrapper .opt-2,
+        .q10-opt3:checked ~ .options-wrapper .opt-3,
+        .q10-opt4:checked ~ .options-wrapper .opt-4 {
+            background: rgba(201,168,76,0.08);
+            border-color: var(--gold);
+        }
+
+        .q1-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q1-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q1-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q1-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q2-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q2-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q2-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q2-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q3-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q3-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q3-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q3-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q4-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q4-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q4-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q4-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q5-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q5-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q5-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q5-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q6-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q6-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q6-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q6-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q7-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q7-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q7-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q7-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q8-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q8-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q8-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q8-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q9-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q9-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q9-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q9-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q10-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q10-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q10-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q10-opt4:checked ~ .options-wrapper .opt-4 .option-letter {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+        }
+
+        /* Correct answer styling */
+        .q1-opt2:checked ~ .options-wrapper .opt-2,
+        .q2-opt3:checked ~ .options-wrapper .opt-3,
+        .q3-opt1:checked ~ .options-wrapper .opt-1,
+        .q4-opt4:checked ~ .options-wrapper .opt-4,
+        .q5-opt2:checked ~ .options-wrapper .opt-2,
+        .q6-opt1:checked ~ .options-wrapper .opt-1,
+        .q7-opt3:checked ~ .options-wrapper .opt-3,
+        .q8-opt2:checked ~ .options-wrapper .opt-2,
+        .q9-opt4:checked ~ .options-wrapper .opt-4,
+        .q10-opt1:checked ~ .options-wrapper .opt-1 {
+            background: rgba(26, 140, 107, 0.1);
+            border-color: var(--emerald);
+        }
+
+        .q1-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q2-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q3-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q4-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q5-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q6-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q7-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q8-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q9-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q10-opt1:checked ~ .options-wrapper .opt-1 .option-letter {
+            background: var(--emerald);
+            border-color: var(--emerald);
+        }
+
+        /* Wrong answer styling */
+        .q1-opt1:checked ~ .options-wrapper .opt-1,
+        .q1-opt3:checked ~ .options-wrapper .opt-3,
+        .q1-opt4:checked ~ .options-wrapper .opt-4,
+        .q2-opt1:checked ~ .options-wrapper .opt-1,
+        .q2-opt2:checked ~ .options-wrapper .opt-2,
+        .q2-opt4:checked ~ .options-wrapper .opt-4,
+        .q3-opt2:checked ~ .options-wrapper .opt-2,
+        .q3-opt3:checked ~ .options-wrapper .opt-3,
+        .q3-opt4:checked ~ .options-wrapper .opt-4,
+        .q4-opt1:checked ~ .options-wrapper .opt-1,
+        .q4-opt2:checked ~ .options-wrapper .opt-2,
+        .q4-opt3:checked ~ .options-wrapper .opt-3,
+        .q5-opt1:checked ~ .options-wrapper .opt-1,
+        .q5-opt3:checked ~ .options-wrapper .opt-3,
+        .q5-opt4:checked ~ .options-wrapper .opt-4,
+        .q6-opt2:checked ~ .options-wrapper .opt-2,
+        .q6-opt3:checked ~ .options-wrapper .opt-3,
+        .q6-opt4:checked ~ .options-wrapper .opt-4,
+        .q7-opt1:checked ~ .options-wrapper .opt-1,
+        .q7-opt2:checked ~ .options-wrapper .opt-2,
+        .q7-opt4:checked ~ .options-wrapper .opt-4,
+        .q8-opt1:checked ~ .options-wrapper .opt-1,
+        .q8-opt3:checked ~ .options-wrapper .opt-3,
+        .q8-opt4:checked ~ .options-wrapper .opt-4,
+        .q9-opt1:checked ~ .options-wrapper .opt-1,
+        .q9-opt2:checked ~ .options-wrapper .opt-2,
+        .q9-opt3:checked ~ .options-wrapper .opt-3,
+        .q10-opt2:checked ~ .options-wrapper .opt-2,
+        .q10-opt3:checked ~ .options-wrapper .opt-3,
+        .q10-opt4:checked ~ .options-wrapper .opt-4 {
+            background: rgba(232, 93, 93, 0.08);
+            border-color: var(--coral);
+        }
+
+        .q1-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q1-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q1-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q2-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q2-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q2-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q3-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q3-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q3-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q4-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q4-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q4-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q5-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q5-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q5-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q6-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q6-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q6-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q7-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q7-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q7-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q8-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q8-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q8-opt4:checked ~ .options-wrapper .opt-4 .option-letter,
+        .q9-opt1:checked ~ .options-wrapper .opt-1 .option-letter,
+        .q9-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q9-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q10-opt2:checked ~ .options-wrapper .opt-2 .option-letter,
+        .q10-opt3:checked ~ .options-wrapper .opt-3 .option-letter,
+        .q10-opt4:checked ~ .options-wrapper .opt-4 .option-letter {
+            background: var(--coral);
+            border-color: var(--coral);
+        }
+
+        /* ===== RESULTS SECTION ===== */
+        .results-section {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .results-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 70% 50%, rgba(26,140,107,0.06) 0%, transparent 70%);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201,168,76,0.3);
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .result-desc {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.7;
+        }
+
+        .result-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin: 1rem 0;
+        }
+
+        /* ===== TIPS SECTION ===== */
+        .tips-section {
+            background: var(--white);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tip-card {
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tip-card:nth-child(1)::before { background: var(--gold); }
+        .tip-card:nth-child(2)::before { background: var(--sapphire); }
+        .tip-card:nth-child(3)::before { background: var(--emerald); }
+        .tip-card:nth-child(4)::before { background: var(--coral); }
+        .tip-card:nth-child(5)::before { background: #8B5CF6; }
+        .tip-card:nth-child(6)::before { background: #F59E0B; }
+
+        .tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+        }
+
+        .tip-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-200);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .tip-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-desc {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy-mid) 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(201,168,76,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(30,95,168,0.1) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .cta-title .highlight {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-desc {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand-text {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.8;
+            margin-top: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom-text {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .footer-bottom-text span {
+            color: var(--gold);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social-link:hover {
+            border-color: var(--gold);
+            background: rgba(201,168,76,0.1);
+            transform: translateY(-3px);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            position: sticky;
+            top: 72px;
+            z-index: 100;
+            background: var(--cream);
+            padding: 1rem 0;
+        }
+
+        .progress-bar {
+            max-width: 800px;
+            margin: 0 auto;
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--emerald));
+            border-radius: 3px;
+            width: 0%;
+            animation: none;
+        }
+
+        /* ===== DECORATIVE ELEMENTS ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem 0;
+        }
+
+        .divider-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .divider-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .hero-stat-number {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .features-grid,
+            .categories-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-question {
+                padding: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ON SCROLL ===== */
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== GLOWING ORB ===== */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .submit-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            color: var(--gold);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 2px solid var(--gold);
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-gold);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 12px 40px rgba(201,168,76,0.5);
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section {
+            background: var(--navy);
+            padding: 1.5rem 0;
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 3rem;
+            white-space: nowrap;
+        }
+
+        .marquee-item span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .marquee-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== INFO BOXES ===== */
+        .info-box {
+            background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(201,168,76,0.02));
+            border: 1px solid rgba(201,168,76,0.15);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 2rem;
+            margin: 2rem auto;
+            max-width: 700px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-box-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-box-text {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        .info-box-text strong {
+            color: var(--navy);
+        }
+
+        /* ===== TESTIMONIAL ===== */
+        .testimonial-section {
+            background: var(--gray-100);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-quote {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--sapphire-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="top">
+        <a href="#top" class="nav-logo">
+            <div class="nav-logo-icon">🛡️</div>
+            <div class="nav-logo-text">Quiz<span>SST</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#categories">Catégories</a></li>
+            <li><a href="#quiz">Le Quiz</a></li>
+            <li><a href="#conseils">Conseils</a></li>
+            <li><a href="#quiz" class="nav-cta">Commencer</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-floating-shapes">
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Formation Interactive 2026
+            </div>
+            <h1 class="hero-title">
+                Quiz <span class="highlight">Sécurité</span><br>
+                & Santé au Travail
+            </h1>
+            <p class="hero-subtitle">
+                Testez vos connaissances en prévention des risques professionnels.
+                Une expérience d'apprentissage élégante et interactive pour protéger
+                ce qui compte le plus — vos équipes.
+            </p>
+            <div class="hero-actions">
+                <a href="#quiz" class="btn-primary">
+                    🎯 Commencer le Quiz
+                </a>
+                <a href="#categories" class="btn-secondary">
+                    📚 Explorer les Thèmes
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">150+</div>
+                    <div class="hero-stat-label">Questions Disponibles</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">12</div>
+                    <div class="hero-stat-label">Catégories Thématiques</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">98%</div>
+                    <div class="hero-stat-label">Taux de Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Prévention des Risques</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Équipements de Protection</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Santé au Travail</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Incendie & Évacuation</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Manutention Manuelle</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Risques Chimiques</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Ergonomie</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Bien-être Mental</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Prévention des Risques</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Équipements de Protection</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Santé au Travail</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Incendie & Évacuation</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Manutention Manuelle</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Risques Chimiques</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Ergonomie</span></div>
+            <div class="marquee-item"><span class="marquee-dot"></span><span>Bien-être Mental</span></div>
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <div class="section-tag">Pourquoi Nous Choisir</div>
+            <h2 class="section-title">Une Expérience d'Apprentissage<br>d'Exception</h2>
+            <p class="section-desc">
+                Notre plateforme combine rigueur pédagogique et design premium
+                pour rendre la formation SST inoubliable.
+            </p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon gold">🎯</div>
+                <h3 class="feature-title">Questions Ciblées</h3>
+                <p class="feature-desc">
+                    Chaque question est conçue par des experts en prévention
+                    pour couvrir les aspects essentiels de la sécurité au travail
+                    selon la réglementation en vigueur.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">📊</div>
+                <h3 class="feature-title">Résultats Instantanés</h3>
+                <p class="feature-desc">
+                    Obtenez votre score immédiatement avec des explications
+                    détaillées pour chaque réponse, renforçant ainsi votre
+                    compréhension des bonnes pratiques.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">🏆</div>
+                <h3 class="feature-title">Certification</h3>
+                <p class="feature-desc">
+                    Recevez un certificat de complétion reconnu par votre
+                    entreprise après avoir réussi le quiz avec un score
+                    minimum de 80%.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon red">🔄</div>
+                <h3 class="feature-title">Mises à Jour Régulières</h3>
+                <p class="feature-desc">
+                    Notre base de questions est constamment actualisée pour
+                    refléter les dernières évolutions législatives et les
+                    meilleures pratiques du secteur.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">📱</div>
+                <h3 class="feature-title">Accessible Partout</h3>
+                <p class="feature-desc">
+                    Interface responsive et optimisée pour tous les appareils.
+                    Révisez dans les transports, au bureau ou à la maison
+                    sans aucune contrainte.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">🤝</div>
+                <h3 class="feature-title">Mode Collectif</h3>
+                <p class="feature-desc">
+                    Organisez des sessions de quiz en équipe pour renforcer
+                    la culture sécurité de votre organisation de manière
+                    ludique et engageante.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <div class="section-tag">Thématiques</div>
+            <h2 class="section-title">Explorez les Catégories</h2>
+            <p class="section-desc">
+                Des parcours thématiques adaptés à chaque secteur d'activité
+                et niveau de connaissance.
+            </p>
+        </div>
+        <div class="categories-grid">
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">🔥</span>
+                <div class="category-name">Incendie & Évacuation</div>
+                <div class="category-count">24 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">⚠️</span>
+                <div class="category-name">Risques Chimiques</div>
+                <div class="category-count">18 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">🦺</span>
+                <div class="category-name">EPI & Équipements</div>
+                <div class="category-count">22 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">🏗️</span>
+                <div class="category-name">Travail en Hauteur</div>
+                <div class="category-count">16 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">💪</span>
+                <div class="category-name">Manutention & Gestes</div>
+                <div class="category-count">20 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">🧠</span>
+                <div class="category-name">Risques Psychosociaux</div>
+                <div class="category-count">15 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">💻</span>
+                <div class="category-name">Écrans & Ergonomie</div>
+                <div class="category-count">14 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+            <a href="#quiz" class="category-card">
+                <span class="category-emoji">⚡</span>
+                <div class="category-name">Risques Électriques</div>
+                <div class="category-count">19 questions</div>
+                <span class="category-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="quiz-section" id="quiz">
+        <div class="section-header">
+            <div class="section-tag">Testez Vos Connaissances</div>
+            <h2 class="section-title">Le Quiz Interactif</h2>
+            <p class="section-desc">
+                Répondez aux 10 questions suivantes et découvrez votre niveau
+                en sécurité et santé au travail. Les bonnes réponses s'affichent
+                en vert, les erreurs en rouge.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <span class="info-box-icon">💡</span>
+            <p class="info-box-text">
+                <strong>Conseil :</strong> Lisez attentivement chaque question. Sélectionnez la réponse
+                qui vous semble correcte — le résultat s'affiche automatiquement.
+                <strong>Score minimum requis : 8/10</strong> pour la validation.
+            </p>
+        </div>
+
+        <div class="quiz-container">
+            <form class="quiz-form">
+
+                <!-- QUESTION 1 -->
+                <div class="quiz-question">
+                    <span class="question-number">1</span>
+                    <p class="question-text">
+                        Quel est le numéro d'appel d'urgence unique en Europe ?
+                    </p>
+                    <input type="radio" name="q1" id="q1a" class="q1-opt1">
+                    <input type="radio" name="q1" id="q1b" class="q1-opt2">
+                    <input type="radio" name="q1" id="q1c" class="q1-opt3">
+                    <input type="radio" name="q1" id="q1d" class="q1-opt4">
+                    <div class="options-wrapper">
+                        <label for="q1a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Le 17 (Police)
+                        </label>
+                        <label for="q1b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Le 112
+                        </label>
+                        <label for="q1c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Le 15 (SAMU)
+                        </label>
+                        <label for="q1d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Le 18 (Pompiers)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 2 -->
+                <div class="quiz-question">
+                    <span class="question-number">2</span>
+                    <p class="question-text">
+                        En cas d'incendie, quelle est la première action à effectuer ?
+                    </p>
+                    <input type="radio" name="q2" id="q2a" class="q2-opt1">
+                    <input type="radio" name="q2" id="q2b" class="q2-opt2">
+                    <input type="radio" name="q2" id="q2c" class="q2-opt3">
+                    <input type="radio" name="q2" id="q2d" class="q2-opt4">
+                    <div class="options-wrapper">
+                        <label for="q2a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Ouvrir les fenêtres pour aérer
+                        </label>
+                        <label for="q2b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Utiliser l'ascenseur pour évacuer rapidement
+                        </label>
+                        <label for="q2c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Donner l'alerte et évacuer les lieux
+                        </label>
+                        <label for="q2d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Rassembler ses affaires personnelles
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 3 -->
+                <div class="quiz-question">
+                    <span class="question-number">3</span>
+                    <p class="question-text">
+                        Que signifie l'acronyme EPI ?
+                    </p>
+                    <input type="radio" name="q3" id="q3a" class="q3-opt1">
+                    <input type="radio" name="q3" id="q3b" class="q3-opt2">
+                    <input type="radio" name="q3" id="q3c" class="q3-opt3">
+                    <input type="radio" name="q3" id="q3d" class="q3-opt4">
+                    <div class="options-wrapper">
+                        <label for="q3a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Équipement de Protection Individuelle
+                        </label>
+                        <label for="q3b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Ensemble de Prévention des Incendies
+                        </label>
+                        <label for="q3c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Evaluation des Problèmes d'Intervention
+                        </label>
+                        <label for="q3d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Espace de Protection Immédiate
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 4 -->
+                <div class="quiz-question">
+                    <span class="question-number">4</span>
+                    <p class="question-text">
+                        Quel est le poids maximum recommandé pour un port de charge manuel par un travailleur adulte en bonne santé ?
+                    </p>
+                    <input type="radio" name="q4" id="q4a" class="q4-opt1">
+                    <input type="radio" name="q4" id="q4b" class="q4-opt2">
+                    <input type="radio" name="q4" id="q4c" class="q4-opt3">
+                    <input type="radio" name="q4" id="q4d" class="q4-opt4">
+                    <div class="options-wrapper">
+                        <label for="q4a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            10 kg
+                        </label>
+                        <label for="q4b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            20 kg
+                        </label>
+                        <label for="q4c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            35 kg
+                        </label>
+                        <label for="q4d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            25 kg
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 5 -->
+                <div class="quiz-question">
+                    <span class="question-number">5</span>
+                    <p class="question-text">
+                        Quelle est la fréquence recommandée pour les pauses lors du travail sur écran ?
+                    </p>
+                    <input type="radio" name="q5" id="q5a" class="q5-opt1">
+                    <input type="radio" name="q5" id="q5b" class="q5-opt2">
+                    <input type="radio" name="q5" id="q5c" class="q5-opt3">
+                    <input type="radio" name="q5" id="q5d" class="q5-opt4">
+                    <div class="options-wrapper">
+                        <label for="q5a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Toutes les 4 heures
+                        </label>
+                        <label for="q5b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Toutes les heures ou toutes les 45-60 minutes
+                        </label>
+                        <label for="q5c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Deux fois par jour seulement
+                        </label>
+                        <label for="q5d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Il n'y a pas de recommandation officielle
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 6 -->
+                <div class="quiz-question">
+                    <span class="question-number">6</span>
+                    <p class="question-text">
+                        Qui est responsable de la sécurité et de la santé au travail dans l'entreprise ?
+                    </p>
+                    <input type="radio" name="q6" id="q6a" class="q6-opt1">
+                    <input type="radio" name="q6" id="q6b" class="q6-opt2">
+                    <input type="radio" name="q6" id="q6c" class="q6-opt3">
+                    <input type="radio" name="q6" id="q6d" class="q6-opt4">
+                    <div class="options-wrapper">
+                        <label for="q6a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            L'employeur, en collaboration avec l'ensemble du personnel
+                        </label>
+                        <label for="q6b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Uniquement le responsable HSE
+                        </label>
+                        <label for="q6c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Le médecin du travail exclusivement
+                        </label>
+                        <label for="q6d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            L'inspection du travail
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 7 -->
+                <div class="quiz-question">
+                    <span class="question-number">7</span>
+                    <p class="question-text">
+                        Que doit contenir un Document Unique d'Évaluation des Risques Professionnels (DUERP) ?
+                    </p>
+                    <input type="radio" name="q7" id="q7a" class="q7-opt1">
+                    <input type="radio" name="q7" id="q7b" class="q7-opt2">
+                    <input type="radio" name="q7" id="q7c" class="q7-opt3">
+                    <input type="radio" name="q7" id="q7d" class="q7-opt4">
+                    <div class="options-wrapper">
+                        <label for="q7a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            La liste des employés et leurs horaires
+                        </label>
+                        <label for="q7b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Le bilan financier de l'entreprise
+                        </label>
+                        <label for="q7c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            L'inventaire et l'évaluation de tous les risques professionnels
+                        </label>
+                        <label for="q7d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Les planning de vacances du personnel
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 8 -->
+                <div class="quiz-question">
+                    <span class="question-number">8</span>
+                    <p class="question-text">
+                        Quel type d'extincteur est adapté pour un feu d'origine électrique ?
+                    </p>
+                    <input type="radio" name="q8" id="q8a" class="q8-opt1">
+                    <input type="radio" name="q8" id="q8b" class="q8-opt2">
+                    <input type="radio" name="q8" id="q8c" class="q8-opt3">
+                    <input type="radio" name="q8" id="q8d" class="q8-opt4">
+                    <div class="options-wrapper">
+                        <label for="q8a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Un extincteur à eau pulvérisée
+                        </label>
+                        <label for="q8b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Un extincteur au CO₂ (dioxyde de carbone)
+                        </label>
+                        <label for="q8c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Un seau d'eau
+                        </label>
+                        <label for="q8d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Un extincteur à mousse uniquement
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 9 -->
+                <div class="quiz-question">
+                    <span class="question-number">9</span>
+                    <p class="question-text">
+                        Qu'est-ce qu'un risque psychosocial (RPS) ?
+                    </p>
+                    <input type="radio" name="q9" id="q9a" class="q9-opt1">
+                    <input type="radio" name="q9" id="q9b" class="q9-opt2">
+                    <input type="radio" name="q9" id="q9c" class="q9-opt3">
+                    <input type="radio" name="q9" id="q9d" class="q9-opt4">
+                    <div class="options-wrapper">
+                        <label for="q9a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Un risque lié aux machines dangereuses
+                        </label>
+                        <label for="q9b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Un risque de contamination biologique
+                        </label>
+                        <label for="q9c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Un risque d'accident de trajet
+                        </label>
+                        <label for="q9d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Un risque pour la santé mentale (stress, burn-out, harcèlement)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- QUESTION 10 -->
+                <div class="quiz-question">
+                    <span class="question-number">10</span>
+                    <p class="question-text">
+                        Quelle est la posture correcte pour soulever une charge lourde ?
+                    </p>
+                    <input type="radio" name="q10" id="q10a" class="q10-opt1">
+                    <input type="radio" name="q10" id="q10b" class="q10-opt2">
+                    <input type="radio" name="q10" id="q10c" class="q10-opt3">
+                    <input type="radio" name="q10" id="q10d" class="q10-opt4">
+                    <div class="options-wrapper">
+                        <label for="q10a" class="option-label opt-1">
+                            <span class="option-letter">A</span>
+                            Plier les genoux, garder le dos droit, charge près du corps
+                        </label>
+                        <label for="q10b" class="option-label opt-2">
+                            <span class="option-letter">B</span>
+                            Se pencher en avant avec les jambes raides
+                        </label>
+                        <label for="q10c" class="option-label opt-3">
+                            <span class="option-letter">C</span>
+                            Soulever en tournant le buste d'un côté
+                        </label>
+                        <label for="q10d" class="option-label opt-4">
+                            <span class="option-letter">D</span>
+                            Tenir la charge à bout de bras pour l'équilibre
+                        </label>
+                    </div>
+                </div>
+
+                <div class="submit-container">
+                    <a href="#results" class="submit-btn">
+                        ✨ Voir mes Résultats
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section" id="results">
+        <div class="section-header">
+            <div class="section-tag" style="color: var(--gold-light);">Interprétation</div>
+            <h2 class="section-title" style="color: var(--white);">Comprendre Votre Score</h2>
+            <p class="section-desc" style="color: rgba(255,255,255,0.5);">
+                Chaque niveau correspond à un degré de maîtrise des connaissances
+                en sécurité et santé au travail.
+            </p>
+        </div>
+        <div class="results-grid">
+            <div class="result-card">
+                <span class="result-icon">🏆</span>
+                <div class="result-score">9-10</div>
+                <h3 class="result-title">Excellent</h3>
+                <p class="result-desc">
+                    Vous maîtrisez parfaitement les règles de sécurité.
+                    Vous êtes un référent SST idéal pour votre équipe !
+                </p>
+            </div>
+            <div class="result-card">
+                <span class="result-icon">⭐</span>
+                <div class="result-score">7-8</div>
+                <h3 class="result-title">Très Bien</h3>
+                <p class="result-desc">
+                    De solides connaissances avec quelques axes d'amélioration.
+                    Révisez les questions manquées pour atteindre l'excellence.
+                </p>
+            </div>
+            <div class="result-card">
+                <span class="result-icon">📚</span>
+                <div class="result-score">5-6</div>
+                <h3 class="result-title">Moyen</h3>
+                <p class="result-desc">
+                    Des bases acquises mais des lacunes à combler.
+                    Une formation complémentaire est recommandée.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial-section">
+        <div class="section-header">
+            <div class="section-tag">Témoignages</div>
+            <h2 class="section-title">Ce Que Disent Nos Utilisateurs</h2>
+            <p class="section-desc">
+                Des milliers de professionnels nous font confiance pour
+                leur formation SST continue.
+            </p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Un quiz remarquablement conçu qui a transformé notre approche
+                    de la prévention. Nos équipes sont maintenant beaucoup plus
+                    conscientes des risques au quotidien.
+                </p>
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">ML</div>
+                    <div>
+                        <div class="testimonial-name">Marie Laurent</div>
+                        <div class="testimonial-role">Responsable HSE — Groupe Industriels FR</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    L'interface est magnifique et les questions sont pertinentes.
+                    J'ai appris énormément en m'amusant. Je recommande à tous
+                    les responsables sécurité.
+                </p>
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">PD</div>
+                    <div>
+                        <div class="testimonial-name">Pierre Dubois</div>
+                        <div class="testimonial-role">Directeur d'Atelier — Manufacture Plus</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Nous utilisons ce quiz pour former nos nouveaux arrivants.
+                    Le format interactif rend l'apprentissage beaucoup plus
+                    efficace que les supports traditionnels.
+                </p>
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SC</div>
+                    <div>
+                        <div class="testimonial-name">Sophie Carpentier</div>
+                        <div class="testimonial-role">DRH — Tech Solutions Europe</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section class="tips-section" id="conseils">
+        <div class="section-header">
+            <div class="section-tag">Bonnes Pratiques</div>
+            <h2 class="section-title">6 Conseils Essentiels<br>pour la Sécurité</h2>
+            <p class="section-desc">
+                Des recommandations fondamentales à appliquer au quotidien
+                pour un environnement de travail sûr et sain.
+            </p>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-number">01</div>
+                <h3 class="tip-title">Portez vos EPI</h3>
+                <p class="tip-desc">
+                    Les Équipements de Protection Individuelle sont votre dernière
+                    ligne de défense. Portez-les systématiquement et vérifiez
+                    leur état avant chaque utilisation.
+                </p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-number">02</div>
+                <h3 class="tip-title">Signalez les Dangers</h3>
+                <p class="tip-desc">
+                    Un risque identifié et signalé est un accident évité.
+                    N'hésitez jamais à alerter votre responsable ou le
+                    service HSE dès qu'un danger est détecté.
+                </p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-number">03</div>
+                <h3 class="tip-title">Adoptez les Bons Gestes</h3>
+                <p class="tip-desc">
+                    Pliez les genoux, gardez le dos droit et gardez la charge
+                    près du corps. Les bons gestes de manutention préviennent
+                    les troubles musculo-squelettiques.
+                </p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-number">04</div>
+                <h3 class="tip-title">Connaissez les Issues</h3>
+                <p class="tip-desc">
+                    Localisez toujours les sorties de secours et les extincteurs
+                    en arrivant dans un nouveau lieu de travail. En cas
+                    d'urgence, chaque seconde compte.
+                </p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-number">05</div>
+                <h3 class="tip-title">Faites des Pauses</h3>
+                <p class="tip-desc">
+                    Sur écran, marquez une pause de 5 à 10 minutes chaque
+                    heure. Le repos visuel et physique prévient la fatigue
+                    et maintient la vigilance.
+                </p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-number">06</div>
+                <h3 class="tip-title">Parlez du Stress</h3>
+                <p class="tip-desc">
+                    Le bien-être mental est aussi important que la sécurité
+                    physique. N'hésitez pas à échanger avec votre médecin
+                    du travail ou un référent RPS.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">
+                Prêt à Protéger<br>Votre <span class="highlight">Équipe</span> ?
+            </h2>
+            <p class="cta-desc">
+                Rejoignez les milliers de professionnels qui ont déjà renforcé
+                leurs connaissances en sécurité et santé au travail grâce à
+                notre plateforme.
+            </p>
+            <div class="hero-actions">
+                <a href="#quiz" class="btn-primary">
+                    🚀 Commencer Maintenant
+                </a>
+                <a href="#categories" class="btn-secondary">
+                    📋 Voir le Programme
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#top" class="nav-logo">
+                    <div class="nav-logo-icon">🛡️</div>
+                    <div class="nav-logo-text">Quiz<span>SST</span></div>
+                </a>
+                <p class="footer-brand-text">
+                    La plateforme de référence pour la formation en sécurité
+                    et santé au travail. Un outil pédagogique innovant au
+                    service de la prévention des risques professionnels.
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#features">Fonctionnalités</a></li>
+                    <li><a href="#categories">Catégories</a></li>
+                    <li><a href="#quiz">Le Quiz</a></li>
+                    <li><a href="#conseils">Conseils</a></li>
+                    <li><a href="#results">Résultats</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading">Ressources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Guide SST</a></li>
+                    <li><a href="#">Réglementation</a></li>
+                    <li><a href="#">Fiches Pratiques</a></li>
+                    <li><a href="#">Blog Prévention</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading">Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#">contact@quizsst.fr</a></li>
+                    <li><a href="#">+33 1 23 45 67 89</a></li>
+                    <li><a href="#">Paris, France</a></li>
+                    <li><a href="#">Mentions Légales</a></li>
+                    <li><a href="#">Politique de Confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-bottom-text">
+                © 2026 <span>QuizSST</span>. Tous droits réservés. Conçu avec ❤️ pour la prévention.
+            </p>
+            <div class="footer-socials">
+                <a href="#" class="footer-social-link">📘</a>
+                <a href="#" class="footer-social-link">🐦</a>
+                <a href="#" class="footer-social-link">💼</a>
+                <a href="#" class="footer-social-link">📸</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <a href="#top" class="back-to-top">↑</a>
+
+</body>
+</html>
